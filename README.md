@@ -104,7 +104,7 @@ void setup() {
 }
 
 void loop() {
-  display.displayScroll("Aryan", PA_LEFT, PA_SCROLL_RIGHT, 150);
+  display.displayScroll("Aryan Builds", PA_LEFT, PA_SCROLL_RIGHT, 150); //Change To what text you want to display
 
   while (!display.displayAnimate())
     ;
