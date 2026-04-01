@@ -1,0 +1,22 @@
+#include <MD_Parola.h>
+#include <MD_MAX72xx.h>
+#include <SPI.h>
+
+#define HARDWARE_TYPE MD_MAX72XX::FC16_HW
+#define MAX_DEVICES   1
+#define CS_PIN        10
+
+MD_Parola display = MD_Parola(HARDWARE_TYPE, CS_PIN, MAX_DEVICES);
+
+void setup() {
+  display.begin();
+  display.setIntensity(5);
+  display.displayClear();
+}
+
+void loop() {
+  display.displayScroll("Aryan Builds", PA_LEFT, PA_SCROLL_LEFT, 160);
+
+  while (!display.displayAnimate())
+    ;  // wait for scroll to finish then repeat
+}
